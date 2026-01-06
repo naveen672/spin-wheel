@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin the Wheel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Spin the Wheel Competition</h1>
+        
+        <div id="login-section">
+            <p>Please enter your email to participate.</p>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <button id="spin-btn" onclick="startSpin()">Enter & Spin</button>
+            <p id="error-msg" class="error"></p>
+        </div>
+
+        <div id="wheel-section" class="hidden">
+            <div class="wheel-container">
+                <canvas id="wheel" width="500" height="500"></canvas>
+                <div class="arrow"></div>
+            </div>
+        </div>
+
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content" id="capture-area">
+                <h2>Congratulations!</h2>
+                <p>You won:</p>
+                <h1 id="prize-text"></h1>
+                <p id="user-email-display"></p>
+                <button onclick="shareSnapshot()">Share Snapshot</button>
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
